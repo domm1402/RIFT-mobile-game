@@ -1,60 +1,42 @@
-# RIFT — Survive the Shift
+# RIFT — Native Android Arcade Game
 
-**RIFT** is a portrait-first neon arcade survival game. Two orbit lanes, split-second switches, glowing gates and collectible shards. Built as a lightweight HTML5 game with an installable PWA shell.
+RIFT's Android app is being rebuilt as a **native Kotlin game**. The Android gameplay is rendered with Android Canvas and uses native touch input, local preferences and Android audio tones. It does not embed the HTML game in a WebView.
 
-## Play
+The repository also retains the original browser/PWA prototype in the root files; those files are not used by the native Android release workflow.
 
-- Open the hosted game in a modern browser.
-- On Android Chrome, use **Install app** / **Add to Home screen** to put RIFT on your home screen.
-- Once loaded, the service worker caches the game for offline play.
+## Native Android gameplay
 
-## Controls
+- Two-lane endless survival with tap-to-switch controls
+- Procedurally spawned rotating gate hazards
+- Shard pickups, combo scoring, shield and time-dilation power-ups
+- Six unlockable cosmetic colour skins and persistent shard wallet
+- Main menu, daily-run entry point, pause, results, hangar and settings screens
+- Local best score and run count
+- Sound and reduced-motion settings
+- Portrait immersive Android presentation
 
-- Tap the **left half** of the play area to move to the inner orbit.
-- Tap the **right half** to move to the outer orbit.
-- Keyboard: **← / →** or **A / D**.
-- Pause: **Esc** or **Space**.
-- Avoid neon gates. Collect gold shards. Survive as the game accelerates.
+The current native implementation is an initial playable foundation. It still needs device testing, expanded content, richer original art/audio, and further balancing before it should be described as a finished commercial release. The daily entry point currently uses the same procedural survival rules; it is not a server-verified daily leaderboard.
 
-## What's in this build
+## Build the native Android app
 
-- Complete title screen and main menu
-- Endless arcade run loop with two orbit lanes
-- Procedurally generated gates and shard pickups\n- Collectible shield and time-dilation power-ups\n- Shard collection combos and combo-based score bonuses
-- Increasing difficulty, score, personal best and run summary
-- Six unlockable colour signatures / skins
-- Persistent shard wallet, unlocked skins and progress using local storage
-- Achievement / medal milestones
-- Daily RIFT entry point and daily best tracking
-- Pause, resume, quit, share score
-- Synthesized sound effects with a sound toggle
-- Reduced-motion setting
-- Responsive canvas rendering, particle effects, neon glow and touch controls
-- PWA manifest, custom SVG app icon and offline service worker
+The GitHub Actions workflow **Native Kotlin Android Release** builds the optimized Android release variant from the Kotlin project under `app/`.
 
-## Run locally
+1. Open the repository's **Actions** tab.
+2. Select **Native Kotlin Android Release**.
+3. Run the workflow, or let it run after a native Android source change.
+4. Open the completed run and download the `RIFT-Native-Kotlin-Release` artifact.
 
-Serve this directory over HTTP (service workers do not run from `file://`). For example:
+### Release signing
 
-```bash
-python3 -m http.server 8080
-```
+For a properly signed, installable release, configure these repository Actions secrets using a keystore you create and keep backed up:
 
-Then open `http://localhost:8080`.
+- `RIFT_KEYSTORE_BASE64` — Base64 encoding of your `.jks` or `.keystore` file
+- `RIFT_KEYSTORE_PASSWORD`
+- `RIFT_KEY_ALIAS`
+- `RIFT_KEY_PASSWORD`
 
-## Publish with GitHub Pages
+Do not commit the keystore or paste its passwords into source code. Without these secrets, Actions can compile an **unsigned release APK**, but Android will not install it until it is signed. The signing key must be retained securely for future updates and Play Store publishing.
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then Save.
-4. Wait for the Pages deployment, then open the published HTTPS URL on Android Chrome.
+## Browser prototype
 
-## Android packaging
-
-This is an installable **PWA**, not a signed native APK/AAB. You can install it from Chrome after publishing over HTTPS. A Play Store release still needs Android packaging, signing, device testing and store setup. No APK is included in this repository.
-
-## TikTok launch idea
-
-Hook: **“I made a one-tap game that gets faster until you mess up. Can you beat 30?”**
-
-Capture a vertical run with one near miss, a shard pickup and the final score screen. Ask viewers to comment their best score. Don't claim global leaderboards: this build saves scores locally on each device.
+The root `index.html`, `game.js`, `style.css` and PWA files remain available as a separate browser prototype. They are not part of the native Android app.
