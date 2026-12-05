@@ -131,11 +131,11 @@ class RiftGameView(context: Context) : View(context) {
             paint.color=Color.argb((75+s[2]*65).toInt().coerceIn(0,170),130,210,255)
             c.drawCircle(s[0]*widthPx,y,s[2],paint)
         }
-        paint.color=0x2260CFFF; paint.strokeWidth=2f
+        paint.color=0x2260CFFF.toInt(); paint.strokeWidth=2f
         c.drawLine(widthPx/2f,0f,widthPx/2f,heightPx,paint)
         for(i in 0..1) {
-            val x=laneX(i); paint.color=0x3360DFFF; c.drawLine(x,heightPx*.12f,x,heightPx*.92f,paint)
-            paint.color=0x1260DFFF; c.drawCircle(x,heightPx*.5f,widthPx*.19f,paint)
+            val x=laneX(i); paint.color=0x3360DFFF.toInt(); c.drawLine(x,heightPx*.12f,x,heightPx*.92f,paint)
+            paint.color=0x1260DFFF.toInt(); c.drawCircle(x,heightPx*.5f,widthPx*.19f,paint)
         }
     }
     private fun drawRun(c:Canvas) {
