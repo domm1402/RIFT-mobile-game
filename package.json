@@ -1,0 +1,17 @@
+{
+  "name": "rift-survive-the-shift",
+  "version": "2.2.0",
+  "private": true,
+  "description": "RIFT neon arcade game and Android wrapper",
+  "scripts": {
+    "android:sync": "cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
