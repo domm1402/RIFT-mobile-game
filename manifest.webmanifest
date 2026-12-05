@@ -1,17 +1,17 @@
 {
+  "id": "./",
   "name": "RIFT — Survive the Shift",
   "short_name": "RIFT",
+  "description": "Two orbits. One mistake. An endless neon arcade challenge.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#070812",
-  "theme_color": "#070812",
+  "display_override": ["standalone", "fullscreen"],
+  "background_color": "#070914",
+  "theme_color": "#070914",
   "orientation": "portrait",
+  "categories": ["games", "entertainment"],
   "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
   ]
 }
