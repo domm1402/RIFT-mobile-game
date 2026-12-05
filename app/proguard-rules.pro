@@ -1,0 +1,2 @@
+-keep public class com.dom1402.rift.MainActivity { public *; }
+-keep class com.dom1402.rift.RiftGameView { *; }
