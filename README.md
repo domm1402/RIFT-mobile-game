@@ -20,7 +20,7 @@
 
 - Complete title screen and main menu
 - Endless arcade run loop with two orbit lanes
-- Procedurally generated gates and shard pickups
+- Procedurally generated gates and shard pickups\n- Collectible shield and time-dilation power-ups\n- Shard collection combos and combo-based score bonuses
 - Increasing difficulty, score, personal best and run summary
 - Six unlockable colour signatures / skins
 - Persistent shard wallet, unlocked skins and progress using local storage
