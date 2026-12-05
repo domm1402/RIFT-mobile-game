@@ -1,34 +1,60 @@
 # RIFT — Survive the Shift
 
-A mobile-first, portrait arcade game built with vanilla HTML5 Canvas and JavaScript. No framework, build step, external assets, account, or network connection is required to play.
+**RIFT** is a portrait-first neon arcade survival game. Two orbit lanes, split-second switches, glowing gates and collectible shards. Built as a lightweight HTML5 game with an installable PWA shell.
 
-## Play it
-Open [index.html](./index.html) in a modern browser. For the install prompt / offline support, serve the repository over HTTPS (GitHub Pages works well), then open it in Chrome on Android and choose **Install app** or **Add to Home screen**.
+## Play
+
+- Open the hosted game in a modern browser.
+- On Android Chrome, use **Install app** / **Add to Home screen** to put RIFT on your home screen.
+- Once loaded, the service worker caches the game for offline play.
 
 ## Controls
-- Tap the **left half** of the screen to move to the inner orbit.
+
+- Tap the **left half** of the play area to move to the inner orbit.
 - Tap the **right half** to move to the outer orbit.
-- Keyboard: left/right arrows or A/D.
-- Avoid neon gates and collect golden shards.
-- The score increases with survival time; your personal best is saved locally.
+- Keyboard: **← / →** or **A / D**.
+- Pause: **Esc** or **Space**.
+- Avoid neon gates. Collect gold shards. Survive as the game accelerates.
 
-## Features
-- Responsive portrait layout and safe-area support
-- Canvas-rendered neon arena, particles, glow and animated background
-- Two-orbit lane switching and procedural obstacle / shard spawns
-- Gradually increasing difficulty
-- Local best score, sound effects and native share-sheet support
-- PWA manifest, app icon and service-worker offline cache
+## What's in this build
 
-## GitHub Pages
-1. Open repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select **main** and **/(root)**, then Save.
-4. Wait for the Pages deployment and open the URL on your Android phone.
+- Complete title screen and main menu
+- Endless arcade run loop with two orbit lanes
+- Procedurally generated gates and shard pickups
+- Increasing difficulty, score, personal best and run summary
+- Six unlockable colour signatures / skins
+- Persistent shard wallet, unlocked skins and progress using local storage
+- Achievement / medal milestones
+- Daily RIFT entry point and daily best tracking
+- Pause, resume, quit, share score
+- Synthesized sound effects with a sound toggle
+- Reduced-motion setting
+- Responsive canvas rendering, particle effects, neon glow and touch controls
+- PWA manifest, custom SVG app icon and offline service worker
 
-## Android app
-This repository is a PWA-ready web game, not a signed APK/AAB. It can be installed from Chrome after hosting over HTTPS. A native Play Store release would require Android packaging/signing and testing on real devices.
+## Run locally
 
-## TikTok launch concept
-Hook: “I made a one-tap arcade game. Can you beat 30 seconds?”
-Record a vertical screen capture showing a near miss, a shard pickup, then the run-ending score. Invite viewers to post their best score. Avoid claiming global leaderboards until one is implemented.
+Serve this directory over HTTP (service workers do not run from `file://`). For example:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open `http://localhost:8080`.
+
+## Publish with GitHub Pages
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Select branch **main** and folder **/(root)**, then Save.
+4. Wait for the Pages deployment, then open the published HTTPS URL on Android Chrome.
+
+## Android packaging
+
+This is an installable **PWA**, not a signed native APK/AAB. You can install it from Chrome after publishing over HTTPS. A Play Store release still needs Android packaging, signing, device testing and store setup. No APK is included in this repository.
+
+## TikTok launch idea
+
+Hook: **“I made a one-tap game that gets faster until you mess up. Can you beat 30?”**
+
+Capture a vertical run with one near miss, a shard pickup and the final score screen. Ask viewers to comment their best score. Don't claim global leaderboards: this build saves scores locally on each device.
