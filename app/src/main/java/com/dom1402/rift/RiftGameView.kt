@@ -45,6 +45,7 @@ class RiftGameView(context: Context) : View(context) {
     private var combo = 0
     private var elapsed = 0f
     private var spawn = 0f
+    private var scoreClock = 0f
     private var shield = 0f
     private var slow = 0f
     private var dailyRun = false
@@ -80,7 +81,7 @@ class RiftGameView(context: Context) : View(context) {
 
     private fun laneX(value:Int) = widthPx * if(value==0) .30f else .70f
     private fun beginRun(daily:Boolean) {
-        dailyRun=daily; lane=0; score=0; combo=0; elapsed=0f; spawn=0f; shield=0f; slow=0f
+        dailyRun=daily; lane=0; score=0; combo=0; elapsed=0f; spawn=0f; scoreClock=0f; shield=0f; slow=0f
         hazards.clear(); drops.clear(); screen=Screen.RUN; beep(1)
     }
     private fun update(frame:Float) {
@@ -112,7 +113,8 @@ class RiftGameView(context: Context) : View(context) {
             }
         }
         drops.removeAll(caught.toSet())
-        score+=(dt*8f).toInt()
+        scoreClock += dt
+        while (scoreClock >= .125f) { score++; scoreClock -= .125f }
     }
     private fun finishRun() {
         screen=Screen.RESULT; totalRuns++; if(score>best) best=score
